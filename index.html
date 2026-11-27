@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regalos de Navidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#FBF6EC,#0C1A14);--surface:light-dark(#fff,#12251C);--surface2:light-dark(#F4ECDB,#173022);
+  --ink:light-dark(#221F19,#F1E9D8);--muted:light-dark(#6c6455,#A6B1A3);--green:light-dark(#0F5A43,#3FA483);
+  --gold:light-dark(#8a6a1c,#E2BC61);--red:light-dark(#B23A2E,#E27F63);--line:light-dark(#E7DDC7,#233a2d);
+  --ok:light-dark(#2C7A54,#5FC08C);--shadow:0 2px 10px rgba(20,30,20,.09)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;text-wrap:balance;line-height:1.1}
+.band{position:relative;background:linear-gradient(170deg,#0F5A43,#0A3E2E);color:#fff;padding:78px max(5vw,16px) 30px;overflow:hidden}
+.garland{position:absolute;top:0;left:50%;transform:translateX(-50%);width:max(100%,640px);height:86px}
+.bandin{max-width:720px;margin:0 auto}
+.band .eye{color:#E9D8A6;font-weight:800;font-size:14px}
+.band h1{font-size:clamp(32px,7vw,48px);margin:4px 0 6px}
+.band p{margin:0;color:#dfe9e2;max-width:56ch}
+.wrap{max-width:720px;margin:0 auto;padding:22px 16px 60px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.card+.card{margin-top:16px}
+.card h2{font-size:22px;margin-bottom:4px}
+.muted{color:var(--muted)}.small{font-size:13.5px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
+input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 22%,transparent)}
+textarea{min-height:76px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 140px}
+button,.btn{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center}
+button:focus-visible,.btn:focus-visible{outline:3px solid color-mix(in srgb,#BE9333 70%,transparent);outline-offset:2px}
+.primary{background:var(--green);color:#fff}
+.gold{background:#BE9333;color:#231d08}
+.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.danger{background:transparent;color:var(--red);border:1px solid color-mix(in srgb,var(--red) 45%,transparent)}
+.sm{padding:8px 12px;font-size:14px;min-height:40px}
+.note{background:color-mix(in srgb,#BE9333 13%,transparent);border:1px solid color-mix(in srgb,#BE9333 36%,transparent);border-radius:12px;padding:12px 14px;font-size:14px}
+.pcard{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface)}
+.pcard+.pcard{margin-top:12px}
+.ptop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pname{font-family:Fraunces,serif;font-size:21px;font-weight:600}
+.st{font-size:13px;font-weight:800}.st.ok{color:var(--ok)}.st.pend{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.opt{display:inline-flex;align-items:center;gap:2px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 12px;font-weight:700;font-size:14px}
+.opt button{background:transparent;color:var(--muted);min-height:32px;padding:0 10px;border-radius:999px;font-size:17px}
+.opt button:hover{color:var(--red)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.sugg button{background:transparent;border:1px dashed var(--line);color:var(--green);font-size:13px;min-height:34px;padding:4px 10px;border-radius:999px}
+.check{display:flex;gap:10px;align-items:center;font-weight:600}
+.check input{width:20px;height:20px;accent-color:var(--green)}
+.ans{margin-top:12px;background:color-mix(in srgb,var(--ok) 10%,transparent);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);border-radius:12px;padding:12px 14px;font-size:15px}
+.ans ol{margin:4px 0;padding-left:22px}
+.count{font-family:Fraunces,serif;font-size:40px;font-weight:700;color:var(--green);line-height:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#0A3E2E;color:#fff;padding:12px 18px;border-radius:12px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.gift{width:170px;height:158px;position:relative;margin:18px auto 4px;cursor:pointer;filter:drop-shadow(0 12px 18px rgba(0,0,0,.25))}
+.gift .box{position:absolute;bottom:0;width:170px;height:112px;border-radius:12px;background:linear-gradient(160deg,#B23A2E,#7e2219)}
+.gift .vr{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:28px;height:112px;background:#E2BC61}
+.gift .lid{position:absolute;top:30px;left:-6px;width:182px;height:40px;border-radius:9px;background:linear-gradient(160deg,#c94a3d,#8f2a20);transform-origin:center bottom;transition:transform .7s cubic-bezier(.5,-.3,.3,1.4),opacity .6s}
+.gift .lid i{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:28px;height:40px;background:#E2BC61}
+.gift .bow{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:60px;height:34px;transition:transform .5s,opacity .5s}
+.gift .bow::before,.gift .bow::after{content:"";position:absolute;top:0;width:30px;height:34px;background:#E2BC61;border-radius:60% 60% 20% 20%}
+.gift .bow::before{left:0;transform:rotate(-18deg)}.gift .bow::after{right:0;transform:rotate(18deg)}
+.gift.hint .lid{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:rotate(-4deg) translateY(-3px)}}
+.gift.open .lid{transform:translateY(-110px) rotate(-24deg);opacity:0}
+.gift.open .bow{transform:translateX(-50%) translateY(-110px) rotate(-16deg);opacity:0}
+.tap{text-align:center;color:#E9D8A6;font-weight:700;margin:6px 0 0}
+.form{opacity:0;transform:translateY(10px);transition:.5s}.form.show{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;margin-top:12px}
+.choice{position:relative;justify-content:flex-start;text-align:left;background:var(--surface2);border:2px solid var(--line);color:var(--ink);min-height:58px;padding:12px 44px 12px 14px;font-weight:700;border-radius:14px}
+.choice[aria-pressed=true]{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--surface))}
+.choice .num{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px}
+.choice[aria-pressed=true] .num{background:var(--green);border-color:var(--green);color:#fff}
+.pill{display:inline-block;background:color-mix(in srgb,#BE9333 18%,transparent);color:var(--gold);font-weight:800;border-radius:999px;padding:6px 14px;margin-top:14px}
+.backbar{background:var(--surface2);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media(prefers-reduced-motion:reduce){.gift .lid,.gift .bow,.form{transition:none}.gift.hint .lid{animation:none}}
+</style></head><body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const ARTIFACT_URL = "";
+const LS = "regalos_navidad_v1";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digits = s => String(s || "").replace(/\D/g, "");
+const money = n => "$" + Number(n || 0).toLocaleString("es-CO");
+const uid = () => Math.random().toString(36).slice(2, 9);
+const A = "abcdefghijklmnopqrstuvwxyz234567";
+function b32e(u8){let o="",v=0,b=0;for(const x of u8){v=(v<<8)|x;b+=8;while(b>=5){o+=A[(v>>(b-5))&31];b-=5;}v&=(1<<b)-1;}if(b>0)o+=A[(v<<(5-b))&31];return o;}
+function b32d(s){const out=[];let v=0,b=0;for(const c of s){const i=A.indexOf(c);if(i<0)throw 0;v=(v<<5)|i;b+=5;if(b>=8){out.push((v>>(b-8))&255);b-=8;v&=(1<<b)-1;}}return new Uint8Array(out);}
+const enc = o => b32e(new TextEncoder().encode(JSON.stringify(o)));
+const dec = s => { try { return JSON.parse(new TextDecoder().decode(b32d(String(s).toLowerCase()))); } catch (e) { return null; } };
+const base = () => ARTIFACT_URL || location.href.split("#")[0];
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+let toastT;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2200);}
+async function copy(text, msg){
+  try { await navigator.clipboard.writeText(text); toast(msg || "Copiado"); }
+  catch (e) { const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand("copy");}catch(_){} ta.remove(); toast(ok ? (msg||"Copiado") : "No se pudo copiar"); }
+}
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);
+  const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cols=["#0F5A43","#BE9333","#B23A2E","#E9D8A6","#3FA483"];
+  const P=Array.from({length:140},()=>({x:Math.random()*W,y:-20-Math.random()*H*.4,r:5+Math.random()*7,c:cols[Math.random()*5|0],vy:2.5+Math.random()*3.5,vx:-1.5+Math.random()*3,a:Math.random()*6,va:-.2+Math.random()*.4}));
+  const start=performance.now();let t0=start;
+  const f=t=>{const dt=Math.min(2,(t-t0)/16);t0=t;x.clearRect(0,0,W,H);
+    for(const p of P){p.y+=p.vy*dt;p.x+=p.vx*dt;p.a+=p.va*dt;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore();}
+    if(t-start<4000)requestAnimationFrame(f);else c.remove();};
+  requestAnimationFrame(f);
+}
+const GARLAND = `<svg class="garland" viewBox="0 0 640 86" aria-hidden="true"><defs><g id="o"><rect x="-4" y="-15" width="8" height="6" rx="1.5" fill="#E2BC61"/><circle r="11"/><circle cx="-4" cy="-4" r="3" fill="#fff" opacity=".45"/></g></defs>
+<path d="M0 8 Q160 34 320 12 T640 10" fill="none" stroke="#E2BC61" stroke-width="2" opacity=".8"/>
+${[[40,20,"#E2BC61"],[110,42,"#C8463A"],[185,28,"#F4ECDB"],[255,52,"#3FA483"],[330,24,"#C8463A"],[400,46,"#E2BC61"],[470,30,"#F4ECDB"],[540,54,"#C8463A"],[605,26,"#3FA483"]].map(([cx,len,col])=>{const t=cx<=320?cx/320:(cx-320)/320,y0=cx<=320?(1-t)**2*8+2*t*(1-t)*34+t*t*12:(1-t)**2*12-2*t*(1-t)*10+t*t*10;return `<line x1="${cx}" y1="${y0}" x2="${cx}" y2="${y0+len-15}" stroke="#E2BC61" stroke-width="1.2" opacity=".7"/><use href="#o" x="${cx}" y="${y0+len}" fill="${col}"/>`}).join("")}</svg>`;
+const band = (eye, title, sub) => `<header class="band">${GARLAND}<div class="bandin"><div class="eye">${eye}</div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}</div></header>`;
+const SUGG = ["Ropa", "Zapatos", "Perfume", "Libro", "Audífonos", "Tarjeta de regalo", "Un plan o experiencia", "Sorpréndeme"];
+
+let S = null, ref = null, isOwner = false, ownerKnown = false, ready = false, lastJSON = "", syncNote = "", previewing = false;
+const blank = () => ({ name: "", phone: "", budget: 0, people: [], answers: {} });
+const lsLoad = () => { try { return JSON.parse(lsGet(LS)) || null; } catch (e) { return null; } };
+let saveT, chain = Promise.resolve();
+function save(){
+  lsSet(LS, JSON.stringify(S)); clearTimeout(saveT);
+  saveT = setTimeout(() => { if (!ref) return; const j = JSON.stringify(S); if (j === lastJSON) return; lastJSON = j; const d = JSON.parse(j);
+    chain = chain.then(() => ref.set(d)).catch(e => { syncNote = e && e.code === "quota_exceeded" ? "Se llenó el espacio de guardado." : "No pude guardar en la nube; quedó guardado en este dispositivo."; toast(syncNote); }); }, 500);
+}
+const byId = id => S.people.find(p => p.id === id);
+function partPayload(p){ return { i: p.id, n: p.name, o: S.name || "", p: digits(S.phone), b: Number(S.budget) || 0, x: p.opts || [], a: p.other === false ? 0 : 1 }; }
+const linkFor = p => base() + "#p-" + enc(partPayload(p));
+const msgFor = p => `🎄 ¡Hola ${p.name}! Quiero saber qué te gustaría de regalo esta Navidad 🎁\n\nAbre tu enlace, elige o escribe tu regalo y envíamelo:\n${linkFor(p)}`;
+const waHref = (phone, text) => `https://wa.me/${digits(phone)}?text=${encodeURIComponent(text)}`;
+function saveAnswer(r){
+  if (!r || !r.i) return false;
+  if (!byId(r.i)) S.people.push({ id: r.i, name: r.n || "Sin nombre", phone: "", opts: [], other: true });
+  S.answers[r.i] = { s: r.s || [], o: r.o || "", d: r.d || "", t: r.t || Date.now() };
+  save(); return true;
+}
+function answerText(p){
+  const a = S.answers[p.id]; if (!a) return `${p.name}: (sin respuesta)`;
+  return [`${p.name}:`, ...a.s.map((x, i) => `  ${i + 1}. ${x}`), a.o ? `  Otra idea: ${a.o}` : "", a.d ? `  Detalles: ${a.d}` : ""].filter(Boolean).join("\n");
+}
+
+function route(){
+  const h = location.hash.slice(1);
+  if (h.startsWith("p-")) return renderPart(dec(h.slice(2)));
+  if (h.startsWith("r-")) return renderResp(dec(h.slice(2)));
+  previewing = false;
+  if (!ownerKnown || (isOwner && !ready)) return $("#app").innerHTML = band("Navidad 2026", "Regalos de Navidad", "Cargando…");
+  if (!isOwner) return $("#app").innerHTML = band("Navidad 2026", "Regalos de Navidad", "") + `<main class="wrap"><div class="card"><h2>Esta lista es de quien organiza</h2><p class="muted">Si te enviaron un enlace por WhatsApp, ábrelo directamente desde el mensaje para llenar tu encuesta.</p></div></main>`;
+  renderOrg();
+}
+
+function renderOrg(){
+  const n = S.people.length, done = S.people.filter(p => S.answers[p.id]).length;
+  $("#app").innerHTML = band("Navidad 2026", "Regalos de Navidad", "Pon opciones para cada persona, envíale su encuesta por WhatsApp y recibe lo que quiere.") + `
+  <main class="wrap">
+    ${syncNote ? `<div class="note" style="margin-bottom:14px">${esc(syncNote)}</div>` : ""}
+    <div class="card">
+      <h2>Tus datos</h2>
+      <p class="muted small" style="margin:0">Las respuestas te llegan a este WhatsApp.</p>
+      <div class="row">
+        <div><label for="oname">Tu nombre</label><input id="oname" data-f="name" value="${esc(S.name)}" placeholder="Ej: Nicol"></div>
+        <div><label for="ophone">Tu WhatsApp</label><input id="ophone" data-f="phone" inputmode="tel" value="${esc(S.phone)}" placeholder="57 300 1234567"></div>
+      </div>
+      <label for="obud">Valor aproximado del regalo <span class="muted small">(opcional)</span></label>
+      <input id="obud" data-f="budget" inputmode="numeric" value="${S.budget ? esc(S.budget) : ""}" placeholder="Ej: 100000">
+    </div>
+
+    <div class="card">
+      <h2>Personas</h2>
+      <div class="row" style="margin-top:12px">
+        <input id="newName" placeholder="Nombre de la persona" style="flex:2 1 200px" aria-label="Nombre de la persona">
+        <button class="primary" data-act="add">Agregar</button>
+      </div>
+      <div style="margin-top:14px">${n ? S.people.map(personCard).join("") : `<p class="muted small" style="text-align:center;margin:10px 0 0">Aún no hay nadie. Agrega a la primera persona arriba.</p>`}</div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="flex:1 1 auto">Respuestas</h2><div style="flex:0 0 auto;text-align:right"><span class="count">${done}</span><span class="muted"> de ${n}</span></div></div>
+      <p class="muted small" style="margin:6px 0 10px">Cuando te llegue una respuesta por WhatsApp, toca el enlace que trae o pega el mensaje aquí para guardarla.</p>
+      <textarea id="paste" placeholder="Pega aquí el mensaje que te enviaron"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="ghost" data-act="paste">Guardar respuesta</button>
+        <button class="gold" data-act="summary" ${done ? "" : "disabled"}>Copiar resumen de regalos</button>
+      </div>
+    </div>
+    <p class="muted small" style="text-align:center;margin-top:22px">Tu lista se guarda en este navegador: organiza siempre desde el mismo celular o computador. Si al tocar el enlace de una respuesta no aparece aquí, pega el mensaje en Respuestas.</p>
+  </main>`;
+}
+
+function personCard(p){
+  const a = S.answers[p.id], opts = p.opts || [], free = SUGG.filter(s => !opts.includes(s));
+  return `<div class="pcard" data-id="${esc(p.id)}">
+    <div class="ptop"><div><div class="pname">${esc(p.name)}</div><div class="st ${a ? "ok" : "pend"}">${a ? "Respondió" : "Pendiente"}</div></div>
+      <button class="danger sm" data-act="del">Quitar</button></div>
+    <label>Opciones para elegir</label>
+    <div class="chips">${opts.length ? opts.map((o, i) => `<span class="opt">${esc(o)}<button data-act="rmopt" data-i="${i}" aria-label="Quitar ${esc(o)}">×</button></span>`).join("") : `<span class="muted small">Sin opciones: solo escribirá su idea.</span>`}</div>
+    <div class="row"><input data-optin placeholder="Escribe una opción y toca Agregar" aria-label="Nueva opción para ${esc(p.name)}" style="flex:2 1 200px"><button class="ghost sm" data-act="addopt">Agregar</button></div>
+    ${free.length ? `<div class="sugg"><span class="muted small">Ideas rápidas:</span>${free.map(s => `<button data-act="sugg" data-v="${esc(s)}">+ ${esc(s)}</button>`).join("")}</div>` : ""}
+    <label class="check"><input type="checkbox" data-act="other" ${p.other === false ? "" : "checked"}> Puede escribir otra idea</label>
+    <label>WhatsApp de ${esc(p.name)} <span class="muted small">(opcional)</span></label>
+    <input data-ph inputmode="tel" value="${esc(p.phone)}" placeholder="57 300 1234567">
+    <div class="row" style="margin-top:12px">
+      <a class="btn gold sm" data-act="wa" target="_blank" rel="noopener" href="${esc(waHref(p.phone, msgFor(p)))}">Enviar por WhatsApp</a>
+      <button class="ghost sm" data-act="msg">Copiar mensaje</button>
+      <button class="ghost sm" data-act="prev">Vista previa</button>
+    </div>
+    ${a ? `<div class="ans"><b>Quiere:</b>${a.s.length ? `<ol>${a.s.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}${a.o ? `<div>Otra idea: ${esc(a.o)}</div>` : ""}${a.d ? `<div>Detalles: ${esc(a.d)}</div>` : ""}<div class="muted small">${esc(new Date(a.t).toLocaleDateString("es-CO", { day: "numeric", month: "short" }))}</div></div>` : ""}
+  </div>`;
+}
+
+function addOpt(p, v){ v = String(v || "").trim(); if (!v) return; p.opts = p.opts || []; if (p.opts.includes(v)) return toast("Ya está en la lista"); if (p.opts.length >= 12) return toast("Máximo 12 opciones"); p.opts.push(v); save(); renderOrg(); const c = document.querySelector(`.pcard[data-id="${CSS.escape(p.id)}"] [data-optin]`); c && c.focus(); }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b || !S) return;
+  const card = b.closest(".pcard"), p = card && byId(card.dataset.id), act = b.dataset.act;
+  if (act === "add") { const inp = $("#newName"), v = inp.value.trim(); if (!v) return inp.focus(); S.people.push({ id: uid(), name: v, phone: "", opts: [], other: true }); save(); renderOrg(); $("#newName").focus(); }
+  else if (act === "addopt" && p) addOpt(p, card.querySelector("[data-optin]").value);
+  else if (act === "sugg" && p) addOpt(p, b.dataset.v);
+  else if (act === "rmopt" && p) { p.opts.splice(+b.dataset.i, 1); save(); renderOrg(); }
+  else if (act === "del" && p) { if (b.dataset.armed) { S.people = S.people.filter(x => x !== p); delete S.answers[p.id]; save(); renderOrg(); } else { b.dataset.armed = 1; b.textContent = "¿Seguro? Toca otra vez"; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = "Quitar"; } }, 3500); } }
+  else if (act === "wa" && p) { const ph = card.querySelector("[data-ph]"); p.phone = ph ? ph.value.trim() : p.phone; b.href = waHref(p.phone, msgFor(p)); }
+  else if (act === "msg" && p) copy(msgFor(p), `Mensaje para ${p.name} copiado`);
+  else if (act === "prev" && p) { const code = enc(partPayload(p)); previewing = true; location.hash = "p-" + code; }
+  else if (act === "paste") { const m = $("#paste").value.match(/#r-([a-z2-7]+)/i), r = m && dec(m[1]); if (!r) return toast("No encontré una respuesta en ese texto"); saveAnswer(r); toast(`Respuesta de ${r.n || "alguien"} guardada`); renderOrg(); }
+  else if (act === "summary") copy("🎁 Regalos de Navidad\n\n" + S.people.filter(x => S.answers[x.id]).map(answerText).join("\n\n"), "Resumen copiado");
+});
+document.addEventListener("change", e => {
+  const t = e.target; if (!S || !ownerKnown || !isOwner || location.hash.length > 1) return;
+  const card = t.closest(".pcard"), p = card && byId(card.dataset.id);
+  if (t.dataset.f) { S[t.dataset.f] = t.dataset.f === "budget" ? Number(digits(t.value)) || 0 : t.value.trim(); save(); }
+  else if (p && t.hasAttribute("data-ph")) { p.phone = t.value.trim(); save(); }
+  else if (p && t.dataset.act === "other") { p.other = t.checked; save(); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  if (e.target.id === "newName") { e.preventDefault(); $('[data-act="add"]').click(); }
+  else if (e.target.hasAttribute && e.target.hasAttribute("data-optin")) { e.preventDefault(); e.target.closest(".pcard").querySelector('[data-act="addopt"]').click(); }
+});
+
+function renderPart(d){
+  const app = $("#app");
+  if (!d || !d.n) { app.innerHTML = band("Navidad 2026", "Enlace no válido", "") + `<main class="wrap"><div class="card"><p>Pídele a quien te lo envió que te mande tu enlace otra vez.</p></div></main>`; return; }
+  const key = "abierto_" + d.i, opened = previewing ? false : lsGet(key) === "1", opts = d.x || [], picks = [];
+  app.innerHTML = (previewing ? `<div class="backbar"><span>Vista previa de ${esc(d.n)}</span><button class="ghost sm" id="back">Volver</button></div>` : "") +
+  `<header class="band">${GARLAND}<div class="bandin" style="text-align:center"><div class="eye">Navidad 2026</div><h1>Hola, ${esc(d.n)}</h1>
+    <p style="margin:0 auto">${d.o ? esc(d.o) : "Alguien especial"} quiere saber qué te gustaría de regalo.</p>
+    <div class="gift ${opened ? "open" : "hint"}" id="gift" role="button" tabindex="0" aria-label="Abrir el regalo"><div class="lid"><i></i></div><div class="bow"></div><div class="box"><div class="vr"></div></div></div>
+    <p class="tap" id="tap">${opened ? "" : "Toca el regalo para abrirlo"}</p></div></header>
+  <main class="wrap"><div class="form ${opened ? "show" : ""}" id="form" ${opened ? "" : "hidden"}>
+    <div class="card">
+      ${opts.length ? `<h2>Elige lo que más te gustaría</h2><p class="muted small" style="margin:0">Toca hasta 3, en orden de preferencia.</p>
+        <div class="grid">${opts.map((o, i) => `<button class="choice" aria-pressed="false" data-c="${i}">${esc(o)}<span class="num"></span></button>`).join("")}</div>` : `<h2>¿Qué te gustaría de regalo?</h2>`}
+      ${d.a || !opts.length ? `<label for="other">${opts.length ? "¿Tienes otra idea?" : "Escribe tu regalo ideal"}</label><textarea id="other" placeholder="Ej: unos tenis blancos, un libro de misterio…"></textarea>` : ""}
+      <label for="det">Detalles <span class="muted small">(talla, color, marca o link)</span></label>
+      <input id="det" placeholder="Ej: talla M, color negro">
+      ${d.b ? `<div class="pill">Regalo de hasta ${money(d.b)}</div>` : ""}
+      <div class="row" style="margin-top:18px">
+        <a class="btn primary" id="send" target="_blank" rel="noopener" href="#" style="flex:2 1 200px">Enviar por WhatsApp</a>
+        <button class="ghost" id="cp">Copiar respuesta</button>
+      </div>
+      <p class="muted small" style="margin:10px 0 0">${d.p ? `Se envía a ${d.o ? esc(d.o) : "quien organiza"} por WhatsApp.` : `Elige a ${d.o ? esc(d.o) : "quien organiza"} en WhatsApp para enviárselo.`}</p>
+      <div class="note" id="thanks" hidden style="margin-top:14px">¡Listo! Si cambias de idea, ajusta y vuelve a enviarlo.</div>
+    </div></div></main>`;
+  const otherEl = $("#other"), det = $("#det");
+  const reply = () => {
+    const r = { i: d.i, n: d.n, s: picks.map(i => opts[i]), o: otherEl ? otherEl.value.trim() : "", d: det.value.trim(), t: Date.now() };
+    const txt = [`🎁 Mi regalo de Navidad`, `Soy: ${d.n}`, r.s.length ? `Me gustaría:\n${r.s.map((x, i) => `${i + 1}. ${x}`).join("\n")}` : "", r.o ? `Otra idea: ${r.o}` : "", r.d ? `Detalles: ${r.d}` : "", ``, `Guardar en la lista: ${base()}#r-${enc(r)}`].filter((l, i, a) => l !== "" || i === a.length - 2).join("\n");
+    return { r, txt };
+  };
+  const valid = () => picks.length || (otherEl && otherEl.value.trim());
+  const sync = () => { $("#send").href = waHref(d.p, reply().txt); };
+  const open = () => { const g = $("#gift"); if (g.classList.contains("open")) return; g.classList.remove("hint"); g.classList.add("open"); $("#tap").textContent = ""; const f = $("#form"); f.hidden = false; requestAnimationFrame(() => f.classList.add("show")); confetti(); if (!previewing) lsSet(key, "1"); setTimeout(() => f.scrollIntoView({ behavior: "smooth", block: "start" }), 450); };
+  $("#gift").addEventListener("click", open);
+  $("#gift").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  app.querySelectorAll(".choice").forEach(btn => btn.addEventListener("click", () => {
+    const i = +btn.dataset.c, k = picks.indexOf(i);
+    if (k >= 0) picks.splice(k, 1); else if (picks.length >= 3) return toast("Puedes elegir hasta 3"); else picks.push(i);
+    app.querySelectorAll(".choice").forEach(c => { const j = picks.indexOf(+c.dataset.c); c.setAttribute("aria-pressed", j >= 0); c.querySelector(".num").textContent = j >= 0 ? j + 1 : ""; });
+    sync();
+  }));
+  [otherEl, det].forEach(el => el && el.addEventListener("input", sync));
+  sync();
+  $("#send").addEventListener("click", e => { if (!valid()) { e.preventDefault(); return toast(opts.length ? "Elige una opción o escribe tu idea" : "Escribe tu regalo primero"); } sync(); $("#thanks").hidden = false; confetti(); });
+  $("#cp").addEventListener("click", () => { if (!valid()) return toast("Elige una opción o escribe tu idea"); copy(reply().txt, "Copiado: envíaselo por WhatsApp"); $("#thanks").hidden = false; });
+  if (previewing) $("#back").addEventListener("click", () => { previewing = false; location.hash = ""; });
+}
+
+const savedResp = new Set();
+function renderResp(r){
+  const app = $("#app");
+  if (!r || !r.i) { app.innerHTML = band("Navidad 2026", "Enlace no válido", ""); return; }
+  if (!ownerKnown || (isOwner && !ready)) { app.innerHTML = band("Navidad 2026", "Guardando respuesta…", ""); return; }
+  if (!isOwner) { app.innerHTML = band("Navidad 2026", "Esta respuesta es para quien organiza", "") + `<main class="wrap"><div class="card"><p>Envíale tu mensaje de WhatsApp para que lo reciba.</p></div></main>`; return; }
+  const k = r.i + ":" + r.t; if (!savedResp.has(k)) { savedResp.add(k); saveAnswer(r); }
+  app.innerHTML = band("Navidad 2026", `Respuesta de ${esc(r.n || "alguien")} guardada`, "Ya aparece en tu lista de regalos.") + `<main class="wrap"><div class="card">${answerHTML(r)}<div class="row" style="margin-top:14px"><button class="primary" id="toList">Ver la lista</button></div></div></main>`;
+  $("#toList").addEventListener("click", () => { location.hash = ""; });
+}
+const answerHTML = r => `<b>Quiere:</b>${(r.s || []).length ? `<ol>${r.s.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}${r.o ? `<div>Otra idea: ${esc(r.o)}</div>` : ""}${r.d ? `<div>Detalles: ${esc(r.d)}</div>` : ""}`;
+
+window.addEventListener("hashchange", route);
+route();
+
+(async () => {
+  const c = window.claude;
+  if (!c || !c.use) { isOwner = true; ownerKnown = true; S = lsLoad() || blank(); ready = true; return route(); }
+  const [u, db] = await Promise.all([c.use("user").catch(() => null), c.use("db").catch(() => null)]);
+  isOwner = u ? ((await u.isOwner().catch(() => false)) ?? false) : false;
+  ownerKnown = true;
+  if (!isOwner) return route();
+  if (!db) { S = lsLoad() || blank(); ready = true; syncNote = "Los cambios se guardan solo en este dispositivo."; return route(); }
+  ref = db.doc("org/state");
+  const finishLoading = (data, note) => { S = data || lsLoad() || blank(); S.answers = S.answers || {}; S.people = S.people || []; ready = true; if (note) syncNote = note; if (!data && lsLoad()) save(); route(); };
+  const timer = setTimeout(() => { if (!ready) finishLoading(null, "No pude conectar con el guardado; los cambios quedan en este dispositivo."); }, 10000);
+  ref.onSnapshot(snap => {
+    if (!snap.metadata.fromCache) clearTimeout(timer);
+    const data = snap.exists ? JSON.parse(JSON.stringify(snap.data())) : null, j = data ? JSON.stringify(data) : "";
+    if (!ready) { lastJSON = j; if (!snap.metadata.fromCache || data) finishLoading(data); return; }
+    if (j && j !== lastJSON && j !== JSON.stringify(S)) {
+      lastJSON = j; S = data; S.answers = S.answers || {}; S.people = S.people || []; lsSet(LS, j);
+      const a = document.activeElement; if (!location.hash.slice(1) && !(a && /INPUT|TEXTAREA/.test(a.tagName) && $("#app").contains(a))) renderOrg();
+    }
+  }, () => { clearTimeout(timer); if (!ready) finishLoading(null, "No pude conectar con el guardado; los cambios quedan en este dispositivo."); });
+})();
+}
+</script>
+</body></html>
